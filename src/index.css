@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 24% 96%;
+  --foreground: 215 25% 18%;
+  --border: 36 18% 85%;
+  --card: 40 30% 99%;
+  --card-foreground: 215 25% 18%;
+  --card-border: 36 18% 85%;
+  --sidebar: 213 28% 20%;
+  --sidebar-foreground: 40 30% 96%;
+  --sidebar-border: 213 20% 31%;
+  --sidebar-primary: 169 34% 55%;
+  --sidebar-primary-foreground: 213 28% 15%;
+  --sidebar-accent: 213 24% 27%;
+  --sidebar-accent-foreground: 40 30% 96%;
+  --primary: 171 37% 33%;
+  --primary-foreground: 40 30% 98%;
+  --secondary: 38 25% 91%;
+  --secondary-foreground: 215 25% 25%;
+  --muted: 38 21% 92%;
+  --muted-foreground: 214 12% 46%;
+  --accent: 168 33% 89%;
+  --accent-foreground: 171 37% 24%;
+  --destructive: 4 63% 46%;
+  --destructive-foreground: 40 30% 98%;
+  --input: 36 18% 80%;
+  --ring: 171 37% 33%;
+  --chart-2: 34 78% 54%;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.mono {
+  font-family: "Space Mono", ui-monospace, monospace;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.page-enter {
+  animation: page-enter 280ms ease-out;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
