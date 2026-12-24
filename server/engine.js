@@ -13,7 +13,7 @@ function obligationsLevel(app) {
 }
 
 export function scoreApplication(app) {
-  const consented = String(app.consentStatus || "").toLowerCase().includes("consent");
+  const consented = app.consentStatus === "CONSENTED";
   const bureau = app.bureauScore || 0;
   const repayment = app.repaymentHistory || 0;
   const alt = consented ? app.alternativeScore || 0 : 0;
@@ -72,7 +72,7 @@ function factor(feature, value, contribution, source, consented = true) {
 }
 
 export function analyzeApplication(app) {
-  const consented = String(app.consentStatus || "").toLowerCase().includes("consent");
+  const consented = app.consentStatus === "CONSENTED";
   const scored = scoreApplication(app);
   const positive = [];
   const negative = [];
